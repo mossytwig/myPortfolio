@@ -132,17 +132,18 @@ describe('la bascule de langue', () => {
  * — il déplace la caméra.
  */
 describe('input routing between the scene and the surfaces on top of it', () => {
-  const rig = readFileSync('src/scene/CameraRig.tsx', 'utf8')
+  const input = readFileSync('src/scene/useTourInput.ts', 'utf8')
 
   it('leaves clicks on the panel, menu bar, HUD and résumé to those surfaces', () => {
-    expect(rig).toContain("closest('.panel, .menu, .hud, .cv')")
+    const click = input.slice(input.indexOf('const onClick'), input.indexOf('let touchY'))
+    expect(click).toContain("closest('.panel, .menu, .hud, .cv')")
   })
 
   it('leaves the arrows to the menu bar and to the HUD, which both navigate', () => {
-    expect(rig).toContain("closest('.menu, .hud')")
+    expect(input).toContain("closest('.menu, .hud')")
   })
 
   it('never lets a panel wheel reach the tour', () => {
-    expect(rig).toContain("closest('.panel')")
+    expect(input).toContain("closest('.panel')")
   })
 })
