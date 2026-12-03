@@ -134,8 +134,8 @@ describe('la bascule de langue', () => {
 describe('input routing between the scene and the surfaces on top of it', () => {
   const rig = readFileSync('src/scene/CameraRig.tsx', 'utf8')
 
-  it('leaves a click on a panel, on the menu bar or on the HUD to that surface', () => {
-    expect(rig).toContain("closest('.panel, .menu, .hud')")
+  it('leaves clicks on the panel, menu bar, HUD and résumé to those surfaces', () => {
+    expect(rig).toContain("closest('.panel, .menu, .hud, .cv')")
   })
 
   it('leaves the arrows to the menu bar and to the HUD, which both navigate', () => {

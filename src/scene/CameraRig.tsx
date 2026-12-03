@@ -318,7 +318,8 @@ export function CameraRig({ stops, moon, pivots }: CameraRigProps) {
       // passer à l'arrêt suivant. Mesuré : ouvrir la fiche projet depuis
       // Bookshelf laissait la caméra sur Cat. Sa racine ne prend aucun
       // événement, donc `closest` ne peut désigner que ses îles interactives.
-      if (e.target instanceof Element && e.target.closest('.panel, .menu, .hud')) return
+      // Le lien de téléchargement appartient aussi à sa surface, le CV.
+      if (e.target instanceof Element && e.target.closest('.panel, .menu, .hud, .cv')) return
       const { phase, telescopeHovered, folderHovered } = store()
       if (phase !== 'touring' && phase !== 'parked') return
       if (telescopeHovered || folderHovered) return
