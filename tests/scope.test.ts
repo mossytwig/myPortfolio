@@ -109,7 +109,7 @@ describe('le nom du télescope', () => {
 })
 
 describe("le moment de l'ouverture", () => {
-  const rig = readFileSync('src/scene/CameraRig.tsx', 'utf8')
+  const excursion = readFileSync('src/scene/useTelescopeExcursion.ts', 'utf8')
 
   it("attend l'ARRIVÉE, pas le clic", () => {
     // `phase === 'telescope'` est vrai dès le clic, alors que la caméra met
@@ -117,30 +117,30 @@ describe("le moment de l'ouverture", () => {
     // cache circulaire sur une pièce encore en mouvement.
     expect(component).toContain('telescopeSettled')
     expect(code(component)).not.toContain("phase === 'telescope'")
-    expect(rig).toContain('settleTelescope()')
-    expect(rig.indexOf('onComplete')).toBeLessThan(rig.indexOf('settleTelescope()'))
+    expect(excursion).toContain('settleTelescope()')
+    expect(excursion.indexOf('onComplete')).toBeLessThan(excursion.indexOf('settleTelescope()'))
   })
 })
 
 describe("l'excursion en deux temps", () => {
-  const rig = readFileSync('src/scene/CameraRig.tsx', 'utf8')
+  const excursion = readFileSync('src/scene/useTelescopeExcursion.ts', 'utf8')
 
   it("s'arrête à l'oculaire avant de grossir", () => {
     // En un seul vol, la caméra traversait l'instrument pour finir en gros
     // plan de lune sans que rien ne dise qu'un télescope se trouvait entre les
     // deux. La chorégraphie demandée est « fenêtre → objectif → dans
     // l'objectif → lune », donc il FAUT un arrêt.
-    expect(rig).toContain('TELESCOPE_APPROACH_S')
-    expect(rig).toContain('TELESCOPE_ZOOM_S')
+    expect(excursion).toContain('TELESCOPE_APPROACH_S')
+    expect(excursion).toContain('TELESCOPE_ZOOM_S')
     // Et la visée s'ouvre ENTRE les deux, pas au début ni à la fin.
     //
     // `lastIndexOf` sur les DURÉES, pas `indexOf` sur les noms : la première
     // occurrence de chaque constante est son import, en tête de fichier, donc
     // toujours avant tout le reste — comparer des positions d'imports ne dit
     // rien de l'ordre réel des deux temps.
-    const settle = rig.lastIndexOf('settleTelescope()')
-    expect(settle).toBeGreaterThan(rig.lastIndexOf('duration: TELESCOPE_APPROACH_S'))
-    expect(settle).toBeLessThan(rig.lastIndexOf('duration: TELESCOPE_ZOOM_S'))
+    const settle = excursion.lastIndexOf('settleTelescope()')
+    expect(settle).toBeGreaterThan(excursion.lastIndexOf('duration: TELESCOPE_APPROACH_S'))
+    expect(settle).toBeLessThan(excursion.lastIndexOf('duration: TELESCOPE_ZOOM_S'))
   })
 
   it('élargit le champ pour dégager du ciel autour de la lune', () => {
@@ -148,13 +148,13 @@ describe("l'excursion en deux temps", () => {
     // qui ne bouge pas. Mais dans une VISÉE, une lune qui touche les bords ne
     // laisse pas voir qu'on regarde à travers quelque chose.
     expect(TELESCOPE_FOV_PAD).toBeGreaterThan(1)
-    expect(rig).toContain('TELESCOPE_FOV_PAD')
+    expect(excursion).toContain('TELESCOPE_FOV_PAD')
   })
 
   it("déduit l'oculaire de la caméra de Blender, sans rien ajouter au .glb", () => {
     // `CameraStop_TelescopeMoon` est déjà à 58 cm du télescope : la pose de
     // l'oculaire s'obtient en reculant le long de son axe.
-    expect(rig).toContain('TELESCOPE_EYEPIECE_BACK')
+    expect(excursion).toContain('TELESCOPE_EYEPIECE_BACK')
   })
 })
 
@@ -250,7 +250,7 @@ describe('la pastille de désignation', () => {
 
 describe("l'échange des deux lunes", () => {
   const room = readFileSync('src/scene/RoomModel.tsx', 'utf8')
-  const rig = readFileSync('src/scene/CameraRig.tsx', 'utf8')
+  const excursion = readFileSync('src/scene/useTelescopeExcursion.ts', 'utf8')
   const state = readFileSync('src/state/interaction.ts', 'utf8')
 
   it('se produit là où personne ne peut le voir, aux DEUX bouts', () => {
@@ -274,9 +274,9 @@ describe("l'échange des deux lunes", () => {
   it("s'éteint à la FIN du retour, pas à la touche `Échap`", () => {
     // À l'instant de la sortie la lune remplit encore l'écran ; à la fin du
     // vol, elle est redevenue un petit disque dans la fenêtre.
-    expect(rig).toContain('showDetailedMoon(false)')
-    expect(rig.lastIndexOf('showDetailedMoon(false)')).toBeGreaterThan(
-      rig.lastIndexOf('returning.current = false'),
+    expect(excursion).toContain('showDetailedMoon(false)')
+    expect(excursion.lastIndexOf('showDetailedMoon(false)')).toBeGreaterThan(
+      excursion.lastIndexOf('returning.current = false'),
     )
   })
 })
