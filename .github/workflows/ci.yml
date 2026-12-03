@@ -1,12 +1,12 @@
 # CI — sur chaque PR, et déploiement à chaque fusion sur `main` (trunk-based).
 #
-# Ce fichier n'appelle que le pipeline commun de `t3hx/workflows` : il ne
+# Ce fichier n'appelle que le pipeline commun de `mossytwig/workflows` : il ne
 # contient aucune étape. Le contrat reste le même qu'avant : le workflow dit
 # CE QUI tourne, le `package.json` dit COMMENT (`pnpm run --if-present`).
 # Toute particularité de ce dépôt vit dans ses scripts, ou dans un workflow à
 # part comme `render-diff.yml`, jamais dans le pipeline commun.
 #
-# Le pipeline se modifie dans `t3hx/workflows`, jamais ici. Ce dépôt l'appelle
+# Le pipeline se modifie dans `mossytwig/workflows`, jamais ici. Ce dépôt l'appelle
 # par son tag `v1` : un changement du dépôt commun n'arrive ici que lorsque
 # `v1` est déplacé.
 name: ci
@@ -28,14 +28,14 @@ permissions:
 
 jobs:
   verify:
-    uses: t3hx/workflows/.github/workflows/verify.yml@v1
+    uses: mossytwig/workflows/.github/workflows/verify.yml@v1
     with:
       node-version: '22'
 
   deploy:
     if: github.event_name == 'push'
     needs: verify
-    uses: t3hx/workflows/.github/workflows/deploy.yml@v1
+    uses: mossytwig/workflows/.github/workflows/deploy.yml@v1
     # Un workflow appelé ne peut pas avoir plus de droits que son appelant
     permissions:
       contents: write
